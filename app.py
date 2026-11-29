@@ -29,18 +29,25 @@ baseline_model, improved_model = load_models()
 label_names, metrics, test_preds = load_data()
 
 # Sidebar
-st.sidebar.header("Model Selection")
+# Sidebar settings
+st.sidebar.header("Settings")
 compare_mode = st.sidebar.checkbox("Compare Baseline vs Improved", value=True)
 
-# Section 1: Input
+# Put the radio button OUTSIDE the if/else block so it's always visible when unchecked
+if not compare_mode:
+    model_choice = st.sidebar.radio("Choose Model", ["Baseline", "Improved"])
+
+# --- Section 1: Text Input and Prediction ---
 st.header("1. Try it yourself")
 user_text = st.text_area("Enter English text here:", height=100)
 
 if st.button("Predict Emotion"):
+    # Handle empty input
     if not user_text or not user_text.strip():
         st.warning("⚠️ Please enter some text before predicting.")
     else:
         if compare_mode:
+            # Predict with both models
             base_pred = baseline_model.predict([user_text])[0]
             imp_pred = improved_model.predict([user_text])[0]
             
@@ -50,7 +57,7 @@ if st.button("Predict Emotion"):
             with col2:
                 st.success(f"**Improved (Class Weights):** {label_names[str(imp_pred)].capitalize()}")
         else:
-            model_choice = st.sidebar.radio("Choose Model", ["Baseline", "Improved"])
+            # Predict with only the selected model
             m = baseline_model if model_choice == "Baseline" else improved_model
             pred = m.predict([user_text])[0]
             st.success(f"**Prediction:** {label_names[str(pred)].capitalize()}")
