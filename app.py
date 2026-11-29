@@ -5,6 +5,7 @@ import pandas as pd
 from pathlib import Path
 # List of common emotional words to act as a filter
 EMOTION_WORDS = {
+   EMOTION_WORDS = {
     # Positive
     "happy", "joy", "joyful", "love", "loved", "glad", "great", "wonderful", 
     "excited", "smile", "laugh", "proud", "amazing", "good", "nice", "fantastic",
@@ -15,6 +16,11 @@ EMOTION_WORDS = {
     "awful", "horrible", "angry", "anger", "mad", "furious", "hate", "hated",
     "annoyed", "frustrated", "fear", "scared", "afraid", "terrified", "anxious",
     "worried", "nervous", "panic", "disgusting", "pain", "hurt",
+    
+    # NEW WORDS ADDED HERE:
+    "lonely", "alone", "broken", "empty", "lost", "grief", "miserable", 
+    "hopeless", "heartbroken", "devastated", "exhausted", "tired", "stress",
+    "stressed", "overwhelmed", "guilty", "shame", "regret", "jealous",
     
     # Surprise/Shock
     "surprise", "surprised", "shocked", "shocking", "unbelievable", "incredible",
