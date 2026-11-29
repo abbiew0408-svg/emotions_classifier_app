@@ -4,27 +4,6 @@ import json
 import pandas as pd
 from pathlib import Path
 # List of common emotional words to act as a filter
-EMOTION_WORDS = {
-    # Positive
-    "happy", "joy", "joyful", "love", "loved", "glad", "great", "wonderful", 
-    "excited", "smile", "laugh", "proud", "amazing", "good", "nice", "fantastic",
-    "delighted", "thrilled", "awesome", "beautiful", "enjoy", "enjoying",
-    
-    # Negative (Sadness/Anger/Fear)
-    "sad", "sadness", "depressed", "cry", "tears", "upset", "terrible", 
-    "awful", "horrible", "angry", "anger", "mad", "furious", "hate", "hated",
-    "annoyed", "frustrated", "fear", "scared", "afraid", "terrified", "anxious",
-    "worried", "nervous", "panic", "disgusting", "pain", "hurt",
-    
-    # NEW WORDS ADDED HERE:
-    "lonely", "alone", "broken", "empty", "lost", "grief", "miserable", 
-    "hopeless", "heartbroken", "devastated", "exhausted", "tired", "stress",
-    "stressed", "overwhelmed", "guilty", "shame", "regret", "jealous",
-    
-    # Surprise/Shock
-    "surprise", "surprised", "shocked", "shocking", "unbelievable", "incredible",
-    "wow", "whoa", "omg", "can't", "cannot", "what", "no", "way", "happening"
-}
 
 st.set_page_config(page_title="Emotion Classifier", layout="wide")
 st.title("Text Emotion Classification")
@@ -64,17 +43,17 @@ st.header("1. Try it yourself")
 user_text = st.text_area("Enter English text here:", height=100)
 
 if st.button("Predict Emotion"):
-    # Handle empty input
+    # 1. Check for empty input
     if not user_text or not user_text.strip():
         st.warning("⚠️ Please enter some text before predicting.")
+    
+    # 2. Check if text is too short (length < 3)
     elif len(user_text.strip()) < 3:
         st.error("⚠️ Input is too short. Please enter a valid sentence.")
-    elif not any(word in user_text.lower().split() for word in EMOTION_WORDS):
-        st.error("⚠️ No clear emotion detected. Please enter a sentence that expresses a feeling (e.g., 'I am happy').")
         
     else:
+        # Predict!
         if compare_mode:
-            # Predict with both models
             base_pred = baseline_model.predict([user_text])[0]
             imp_pred = improved_model.predict([user_text])[0]
             
@@ -84,11 +63,9 @@ if st.button("Predict Emotion"):
             with col2:
                 st.success(f"**Improved (Class Weights):** {label_names[str(imp_pred)].capitalize()}")
         else:
-            # Predict with only the selected model
             m = baseline_model if model_choice == "Baseline" else improved_model
             pred = m.predict([user_text])[0]
             st.success(f"**Prediction:** {label_names[str(pred)].capitalize()}")
-
 # Section 2: Visualizations
 st.header("2. Visualizations")
 tab1, tab2, tab3 = st.tabs(["F1 Scores", "Baseline CM", "Improved CM"])
