@@ -45,6 +45,8 @@ if st.button("Predict Emotion"):
     # Handle empty input
     if not user_text or not user_text.strip():
         st.warning("⚠️ Please enter some text before predicting.")
+    elif len(user_text.strip()) < 3:
+        st.error("⚠️ Input is too short. Please enter a valid sentence.")
     else:
         if compare_mode:
             # Predict with both models
