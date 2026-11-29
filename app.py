@@ -3,6 +3,13 @@ import joblib
 import json
 import pandas as pd
 from pathlib import Path
+# List of common emotional words to act as a filter
+EMOTION_WORDS = {
+    "sad", "sadness", "happy", "joy", "joyful", "love", "loved", "angry", "anger", 
+    "mad", "fear", "scared", "afraid", "surprise", "surprised", "shocked", 
+    "hate", "cry", "tears", "smile", "laugh", "glad", "upset", "anxious", 
+    "terrible", "awful", "great", "wonderful", "horrible", "excited", "depressed"
+}
 
 st.set_page_config(page_title="Emotion Classifier", layout="wide")
 st.title("Text Emotion Classification")
@@ -47,6 +54,9 @@ if st.button("Predict Emotion"):
         st.warning("⚠️ Please enter some text before predicting.")
     elif len(user_text.strip()) < 3:
         st.error("⚠️ Input is too short. Please enter a valid sentence.")
+    elif not any(word in user_text.lower().split() for word in EMOTION_WORDS):
+        st.error("⚠️ No clear emotion detected. Please enter a sentence that expresses a feeling (e.g., 'I am happy').")
+        
     else:
         if compare_mode:
             # Predict with both models
