@@ -5,7 +5,6 @@ import pandas as pd
 from pathlib import Path
 # List of common emotional words to act as a filter
 EMOTION_WORDS = {
-   EMOTION_WORDS = {
     # Positive
     "happy", "joy", "joyful", "love", "loved", "glad", "great", "wonderful", 
     "excited", "smile", "laugh", "proud", "amazing", "good", "nice", "fantastic",
