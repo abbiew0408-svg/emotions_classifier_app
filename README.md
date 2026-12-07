@@ -5,7 +5,20 @@ The web application is deployed and publicly accessible via Streamlit Community 
 ## Local Installation and Modification
 While the source code is available in the repository and changes can be made directly by editing the code, you can also install and run the application locally by: 
 ### 1. Clone the repository
-```bash
-git clone [Insert your GitHub repository URL here]
-cd [Insert repository folder name]
+```
+git clone https://github.com/abbiew0408-svg/emotions_classifier_app.git
+cd emotions_classifier_app
+```
 ### 2. Create a virtual environment
+```# Windows
+python -m venv venv
+venv\Scripts\activate
+
+# macOS/Linux
+python3 -m venv venv
+source venv/bin/activate
+```
+### 3. Install the required dependencies
+```pip install -r requirements.txt```
+### 4. Run the Streamlit application
+```streamlit run app.py```
