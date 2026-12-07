@@ -10,7 +10,8 @@ git clone https://github.com/abbiew0408-svg/emotions_classifier_app.git
 cd emotions_classifier_app
 ```
 ### 2. Create a virtual environment
-```# Windows
+```
+# Windows
 python -m venv venv
 venv\Scripts\activate
 
@@ -26,3 +27,5 @@ pip install -r requirements.txt
 ```
 streamlit run app.py
 ```
+## AI-Assisted Development 
+While the initial UI boilerplate and layout were generated with DeepSeek, the code was subsequently reviewed, tested, and manually modified by the group members. Ensuring correct label mapping, robust input validation (empty and short inputs), and correct file path resolution for cloud deployment.
