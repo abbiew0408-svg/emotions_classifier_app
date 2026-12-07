@@ -4,3 +4,7 @@ This project is designed to build an emotion classifier web application. The maj
 The web application is deployed and publicly accessible via Streamlit Community Cloud at https://emotionsclassifierapp-bt3z6omke5mr2cbdbzdik7.streamlit.app
 ## Local Installation and Modification
 While the source code is available in the repository and changes can be made directly by editing the code, you can also install and run the application locally by: 
+### 1. Clone the repository
+```bash
+git clone [Insert your GitHub repository URL here]
+cd [Insert repository folder name]
