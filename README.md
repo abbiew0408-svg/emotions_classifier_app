@@ -8,3 +8,4 @@ While the source code is available in the repository and changes can be made dir
 ```bash
 git clone [Insert your GitHub repository URL here]
 cd [Insert repository folder name]
+### 2. Create a virtual environment
